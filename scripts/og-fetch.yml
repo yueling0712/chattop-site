@@ -1,0 +1,35 @@
+name: og-image
+
+on:
+  push:
+    paths:
+      - 'scripts/og-fetch.yml'
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载并裁成 1200x630
+        run: |
+          mkdir -p assets
+          curl -sL "https://aka.doubaocdn.com/s/QpIRAacoeK" -o assets/og-raw.png
+          pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open('assets/og-raw.png').convert('RGB')
+          im = im.resize((1200, 630), Image.LANCZOS)
+          im.save('assets/og.png', optimize=True)
+          PY
+          rm -f assets/og-raw.png
+          ls -lh assets/og.png
+      - name: 提交并删除自己
+        run: |
+          git config user.name "chattop-bot"
+          git config user.email "chattop-bot@users.noreply.github.com"
+          git add assets/og.png
+          git rm -q scripts/og-fetch.yml
+          git commit -m "assets: 补 OG 分享图 1200x630"
+          git push
