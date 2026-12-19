@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
 
 <div class="hero"><div class="wrap">
   <h1>chattop</h1>
-  <p>类经典 QQ 9.0 观感的 Windows 聊天软件。WPF 客户端 + ASP.NET Core 服务端，零 NuGet 依赖；服务器可以自己搭，账号和聊天记录落在你自己手里。</p>
+  <p>类经典 QQ 9.0 观感的 Windows 聊天软件。WPF 客户端 + ASP.NET Core 服务端，零 NuGet 依赖；服务器可以自己搭，聊天记录默认只在本机，也可以先在客户端加密、再备份到云端。</p>
   <div class="btns">
     <a class="btn pri" href="https://github.com/xiaobei484/chattop/releases/latest">下载 Windows 版</a>
     <a class="btn gho" href="security.html">打开安全中心</a>
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-siz
     <div class="card"><h3>私聊 / 群聊 / 好友</h3><p>WebSocket 长连接，好友申请、群成员、在线状态、签名、离线自动回复。</p></div>
     <div class="card"><h3>紧急冻结</h3><p>怀疑被盗号时不用登录就能一键冻结，之后必须走邮箱验证码 + 恢复码双因子解冻。</p></div>
     <div class="card"><h3>安全事件</h3><p>登录、改密、踢线、冻结都记一条，登录后在安全中心能看到时间与 IP。</p></div>
-    <div class="card"><h3>本地存储与导出</h3><p>一个会话一个 JSON 文件，支持整包 ZIP 导出导入，换电脑不丢聊天记录。</p></div>
+    <div class="card"><h3>本地存储 + 加密云备份</h3><p>一个会话一个 JSON 文件，支持整包 ZIP 导出导入；开启云备份后先在本机用密码派生的密钥加密再上传，服务端只存密文，换电脑登录就能拉回来。</p></div>
     <div class="card"><h3>零 NuGet 依赖</h3><p>服务端只用 BCL，镜像小、构建快，出问题也容易查。</p></div>
   </div>
 </div></section>
