@@ -1,0 +1,39 @@
+name: site-update
+
+# 一次性工作流：官网升到 1.1.1 并把图标换成新版。
+# 因为文件接口只能推文本，这里从 CDN 把 html / png / ico 拉下来提交。
+on:
+  push:
+    paths:
+      - '.github/workflows/site-update.yml'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉取新页面与图标
+        run: |
+          set -eux
+          curl -fsSL --max-time 90 -o index.html "https://aka.doubaocdn.com/s/WTBpBLtohD"
+          mkdir -p assets
+          curl -fsSL --max-time 90 -o assets/icon-192.png "https://aka.doubaocdn.com/s/AwsQfMPWSZ"
+          curl -fsSL --max-time 90 -o assets/favicon.ico "https://aka.doubaocdn.com/s/zdmke573oV"
+          file assets/icon-192.png assets/favicon.ico
+          wc -c index.html assets/icon-192.png assets/favicon.ico
+          grep -o "1\.1\.1" index.html | wc -l
+
+      - name: 提交并删除自己
+        run: |
+          set -eux
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat(site): 官网升到 1.1.1（好友分享、删好友/退群、资料同步、自动唤醒），换上新图标"
+          git rm .github/workflows/site-update.yml
+          git commit -m "chore(ci): 清理一次性工作流"
+          git push
