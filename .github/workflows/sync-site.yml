@@ -1,0 +1,33 @@
+name: sync-site
+
+# 一次性同步：把主仓 site/index.html（1.1.2 版）拉到官网仓，并把旧账号名替换掉。
+# 跑完就可以删掉这个 workflow。
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-site.yml'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull 1.1.2 index.html and rewrite old account name
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/yueling0712/chattop/main/site/index.html -o index.html
+          sed -i 's/xiaobei484/yueling0712/g' index.html
+          grep -c yueling0712 index.html || true
+      - name: Commit
+        run: |
+          git config user.name "chattop-site-bot"
+          git config user.email "chattop-site-bot@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "no change"
+          else
+            git add index.html
+            git commit -m "site: 同步 1.1.2 文案，并把旧账号名换成 yueling0712"
+            git push
+          fi
