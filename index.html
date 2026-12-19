@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>chattop 1.1.0 —— 聊天记录留在本机的 Windows 聊天软件</title>
-<meta name="description" content="chattop：Windows 桌面即时聊天软件。文字消息服务端只转发不落库，记录全存本机；图片随消息走，文件本机加密后直传私有存储；支持撤回、已读回执、群聊。">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>chattop 1.1.1 —— 聊天记录留在本机的 Windows 聊天软件</title>
+<meta name="description" content="chattop：Windows 桌面即时聊天软件。文字消息服务端只转发不落库，记录全存本机；图片随消息走，文件本机加密后直传私有存储；支持撤回、已读回执、群聊、好友分享。">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="chattop">
-<meta property="og:title" content="chattop 1.1.0 —— 记录留在本机，图片文件加密上云">
+<meta property="og:title" content="chattop 1.1.1 —— 记录留在本机，图片文件加密上云">
 <meta property="og:description" content="Windows 桌面聊天：文字消息不落库、文件在本机加密后直传、支持撤回与已读回执。">
 <meta property="og:url" content="https://xiaobei484.github.io/chattop-site/">
 <meta property="og:image" content="https://xiaobei484.github.io/chattop-site/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="chattop 1.1.0：记录留在本机，图片文件加密上云">
+<meta property="og:image:alt" content="chattop 1.1.1：记录留在本机，图片文件加密上云">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="chattop 1.1.0 —— 记录留在本机">
+<meta name="twitter:title" content="chattop 1.1.1 —— 记录留在本机">
 <meta name="twitter:description" content="Windows 桌面聊天：文字不落库、文件加密直传、撤回与已读回执。">
 <meta name="twitter:image" content="https://xiaobei484.github.io/chattop-site/assets/og.png">
 <style>
@@ -137,7 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       <h1>记录留在本机<br><span>图片文件才走加密上云</span></h1>
       <p>chattop 是 Windows 桌面聊天软件。文字消息服务端只转发、不落库，聊天记录全在你自己的电脑里；图片压小后随消息走；文件在本机会先用 AES-256-GCM 加密，再直传私有存储，密钥只发给对方。</p>
       <div class="btns">
-        <a class="btn pri" href="#download">下载 1.1.0</a>
+        <a class="btn pri" href="#download">下载 1.1.1</a>
         <a class="btn gho" href="security.html">打开安全中心</a>
       </div>
       <div class="meta">Windows 10 / 11 · 免装 .NET · 服务端地址已内置，打开就能注册</div>
@@ -166,8 +168,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <section id="features" class="alt">
   <div class="wrap">
-    <h2>1.1.0 能做什么</h2>
-    <p class="lead">聊天软件该有的基础功能都齐了，重点在“东西存在哪、谁能看见”。</p>
+    <h2>1.1.1 能做什么</h2>
+    <p class="lead">基础聊天 + 好友分享都在了，重点仍然是“东西存在哪、谁能看见”。</p>
     <div class="cards">
       <div class="card"><span class="ico">💬</span><h3>文字消息</h3><p>长轮询传输，服务端只做转发，正文不写库；断线重连后消息照常到达。</p></div>
       <div class="card"><span class="ico">🖼️</span><h3>图片</h3><p>选图或直接 Ctrl+V 粘贴截图，自动压到长边 720 再发，不用手动处理。</p></div>
@@ -175,6 +177,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       <div class="card"><span class="ico">↩️</span><h3>消息撤回<span class="tag">2 分钟</span></h3><p>右键自己的气泡撤回，双方同时变成一行“已撤回”，图片、文件、正文一起收起。</p></div>
       <div class="card"><span class="ico">✅</span><h3>已读回执</h3><p>单聊里对方打开窗口读到哪，你这边的气泡下面就出现“已读”；群聊不发已读。</p></div>
       <div class="card"><span class="ico">👥</span><h3>好友与群聊</h3><p>按账号 ID 加好友、申请与同意，建群拉人、群消息转发，成员名单在你本机。</p></div>
+      <div class="card"><span class="ico">🌤️</span><h3>好友分享<span class="tag">新</span></h3><p>像空间一样发文字加图片动态，只有发布时通讯录里的好友看得到，可以点赞、评论，自己的可以删。</p></div>
+      <div class="card"><span class="ico">🧹</span><h3>管理<span class="tag">新</span></h3><p>右键就能删好友（对方列表同步去掉你）、删聊天记录（只删本机并同步删掉云端备份）、退出群聊。</p></div>
+      <div class="card"><span class="ico">🔄</span><h3>资料同步<span class="tag">新</span></h3><p>好友换了头像、昵称或签名，你的通讯录列表和聊天窗立刻跟着变，不用重登。</p></div>
+      <div class="card"><span class="ico">🌙</span><h3>自动唤醒<span class="tag">新</span></h3><p>免费档服务端会休眠，打开客户端它自己把服务器叫醒并等就绪，不用手动点任何东西。</p></div>
     </div>
   </div>
 </section>
@@ -211,30 +217,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <section id="download" class="alt">
   <div class="wrap">
-    <h2>下载 1.1.0</h2>
+    <h2>下载 1.1.1</h2>
     <p class="lead">三个包是同一份客户端，按习惯挑一个；聊天记录和配置都写在 <code>%LOCALAPPDATA%\ChatTop</code>，换包不丢数据。</p>
     <table class="dl">
       <tr><th>文件</th><th>说明</th><th>适合</th><th></th></tr>
       <tr>
-        <td><code>chattop-1.1.0-setup.exe</code><span class="tag">推荐</span></td>
+        <td><code>chattop-1.1.1-setup.exe</code><span class="tag">推荐</span></td>
         <td>安装包，带向导，自动建开始菜单与桌面快捷方式，可在“应用和功能”里卸载，无需管理员权限</td>
         <td>大多数人</td>
         <td><a class="btn pri btn-sm" href="https://github.com/xiaobei484/chattop/releases/latest">下载</a></td>
       </tr>
       <tr>
-        <td><code>chattop-1.1.0-win64.exe</code></td>
+        <td><code>chattop-1.1.1-win64.exe</code></td>
         <td>绿色版，自包含单文件，双击就跑，不往系统里装东西，删掉即卸载</td>
         <td>不想留安装痕迹</td>
         <td><a class="btn gho btn-sm" href="https://github.com/xiaobei484/chattop/releases/latest">下载</a></td>
       </tr>
       <tr>
-        <td><code>chattop-1.1.0-win64-framework.exe</code></td>
+        <td><code>chattop-1.1.1-win64-framework.exe</code></td>
         <td>依赖框架版，只有几百 KB，需要先装 .NET 8 桌面运行时</td>
         <td>已装 .NET 8</td>
         <td><a class="btn gho btn-sm" href="https://github.com/xiaobei484/chattop/releases/latest">下载</a></td>
       </tr>
     </table>
-    <div class="note">没有代码签名证书，首次运行会弹 SmartScreen，点“更多信息 → 仍要运行”即可。旧版 1.0.0 只有文字聊天，装过的话建议先卸载再装 1.1.0。</div>
+    <div class="note">没有代码签名证书，首次运行会弹 SmartScreen，点“更多信息 → 仍要运行”即可。旧版 1.0.0 只有文字聊天，装过的话建议先卸载再装 1.1.1。</div>
   </div>
 </section>
 
@@ -265,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <footer>
   <div class="wrap">
-    <span>chattop 1.1.0 · 个人项目，不收集数据</span>
+    <span>chattop 1.1.1 · 个人项目，不收集数据</span>
     <span>
       <a href="security.html">安全中心</a> ·
       <a href="https://github.com/xiaobei484/chattop">源码</a> ·
