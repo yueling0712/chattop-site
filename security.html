@@ -18,14 +18,17 @@ header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
 header nav a{color:var(--sub)}
 h1{font-size:26px;margin:34px 0 6px}
 .hint{color:var(--sub);font-size:14px;margin:0 0 20px}
-.bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.bar label{font-size:13px;color:var(--sub)}
+.bar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;font-size:14px}
+.bar .lb{font-size:13px;color:var(--sub)}
+.bar .cur{flex:1;min-width:120px;color:var(--ink);word-break:break-all}
+.bar .cfg{width:100%;display:none;gap:8px;align-items:center;margin-top:4px}
+.bar .cfg.on{display:flex}
 input,textarea,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;outline:none;width:100%}
 input:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(30,159,255,.12)}
-.bar input{width:auto;flex:1;min-width:220px}
+.bar .cfg input{flex:1;min-width:160px}
 button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 18px;background:var(--pri);color:#fff;font-weight:600}
 button:hover{background:#0d88e0}
-button.ghost{background:#fff;color:var(--pri);border:1px solid var(--line)}
+button.ghost{background:#fff;color:var(--pri);border:1px solid var(--line);font-weight:500;padding:6px 12px}
 button.danger{background:var(--warn)}
 button:disabled{opacity:.55;cursor:default}
 .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
@@ -63,13 +66,17 @@ footer{padding:34px 0;color:var(--sub);font-size:12px;text-align:center}
 
 <div class="wrap">
 <h1>账号安全</h1>
-<p class="hint">不用打开客户端。先填上你自己服务端的地址，所有请求都直发那边，本站不存任何数据（只在你浏览器里记一个地址）。</p>
+<p class="hint">不用打开客户端。冻结、解冻、看设备都在这页里做。</p>
 
 <div class="bar">
-  <label>服务端</label>
-  <input id="api" placeholder="https://你的服务端域名">
-  <button id="save">保存</button>
+  <span class="lb">服务端</span>
+  <span class="cur" id="cur">—</span>
   <span id="dot" style="font-size:13px;color:var(--sub)"></span>
+  <button class="ghost" id="toggle" style="display:none">切换</button>
+  <div class="cfg" id="cfg">
+    <input id="api" placeholder="https://你的服务端域名" autocomplete="off">
+    <button id="save">保存</button>
+  </div>
 </div>
 
 <div class="tabs">
@@ -177,9 +184,11 @@ footer{padding:34px 0;color:var(--sub);font-size:12px;text-align:center}
 <footer>chattop 安全中心 · 纯静态页，不收集数据 · 接口鉴权靠邮箱验证码与 secToken</footer>
 </div>
 
+<script src="config.js"></script>
 <script>
 var $=function(s){return document.querySelector(s)};
-var base=function(){return (localStorage.getItem('chattop.api')||'').replace(/\/+$/,'')};
+var DEFAULT_API=((window.CHATTOP_API||'').replace(/\/+$/,''))||'';
+var base=function(){return (localStorage.getItem('chattop.api')||DEFAULT_API).replace(/\/+$/,'')};
 var cur={ticket:null,sec:sessionStorage.getItem('chattop.sec')||null,rebind:null,uid:null};
 
 function msg(el,text,kind){
@@ -192,7 +201,7 @@ function busy(b,on){b.disabled=!!on}
 
 function api(path,body,method){
   var b=base();
-  if(!b) return Promise.reject(new Error('先填服务端地址并保存'));
+  if(!b) return Promise.reject(new Error('服务端地址还没配置'));
   return fetch(b+path,{method:method||'POST',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
     .then(function(r){
       return r.text().then(function(t){
@@ -206,23 +215,46 @@ function api(path,body,method){
     });
 }
 
-$('#api').value=base();
+// —— 服务端地址：默认不在界面上出现，需要时才展开切换 ——
 function refreshDot(){
-  var d=$('#dot');
-  if(!base()){d.textContent='未设置';d.style.color='var(--sub)';return}
+  var d=$('#dot'), b=base();
+  if(!b){d.textContent='';return}
   d.textContent='检测中…';d.style.color='var(--sub)';
-  fetch(base()+'/api/health').then(function(r){return r.json()}).then(function(j){
-    d.textContent=j&&j.ok?'已连接':'已连接（服务异常）';
+  fetch(b+'/api/health').then(function(r){return r.json()}).then(function(j){
+    d.textContent=j&&j.ok?'已连接':'服务异常';
     d.style.color=j&&j.ok?'var(--ok)':'var(--warn)';
   }).catch(function(){d.textContent='连不上';d.style.color='var(--warn)'});
 }
+function renderBar(){
+  var b=base(), cfg=$('#cfg');
+  if(b){
+    $('#cur').textContent=b;
+    $('#cur').style.color='var(--ink)';
+    $('#toggle').style.display='inline-block';
+    cfg.className='cfg';
+    refreshDot();
+  }else{
+    $('#cur').textContent='还没配置';
+    $('#cur').style.color='var(--warn)';
+    $('#toggle').style.display='none';
+    cfg.className='cfg on';
+    $('#dot').textContent='';
+  }
+}
+$('#toggle').onclick=function(){
+  var cfg=$('#cfg');
+  var open=cfg.className.indexOf('on')<0;
+  cfg.className=open?'cfg on':'cfg';
+  if(open)$('#api').value=base();
+};
 $('#save').onclick=function(){
   localStorage.setItem('chattop.api',$('#api').value.trim().replace(/\/+$/,''));
-  refreshDot();
+  renderBar();
 };
 $('#api').addEventListener('keydown',function(e){if(e.key==='Enter')$('#save').click()});
-refreshDot();
+renderBar();
 
+// —— 标签 ——
 Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
   b.onclick=function(){
     Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.className=''});
@@ -232,6 +264,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(
   };
 });
 
+// —— 紧急冻结 ——
 $('#f-go').onclick=function(){
   var el=$('#f-msg');msg(el,'');
   var uid=$('#f-user').value.trim();
@@ -243,6 +276,7 @@ $('#f-go').onclick=function(){
     .then(function(){busy($('#f-go'),false)});
 };
 
+// —— 解冻 ——
 $('#u-send').onclick=function(){
   var el=$('#u-msg');msg(el,'');
   var uid=$('#u-user').value.trim(), mail=$('#u-mail').value.trim();
@@ -269,6 +303,7 @@ $('#u-go').onclick=function(){
     .then(function(){busy($('#u-go'),false)});
 };
 
+// —— 我的账号 ——
 $('#m-send').onclick=function(){
   var el=$('#m-msg');msg(el,'');
   var uid=$('#m-user').value.trim(), mail=$('#m-mail').value.trim();
